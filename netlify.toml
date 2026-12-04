@@ -8,6 +8,16 @@
   targetPort = 5173
   publish = "dist"
 
+# 전역 보안 및 검색엔진 색인 차단 헤더
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
 # 캐싱 설정: 정적 에셋은 장기간 캐싱 (Immutable)
 [[headers]]
   for = "/assets/*"
@@ -52,9 +62,4 @@
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/manifest.json"
-  to = "/assets/manifest.json"
   status = 200

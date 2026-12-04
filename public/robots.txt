@@ -1,0 +1,10 @@
+# 검색엔진 크롤링 차단 (비공개/내부 공유용 서비스)
+# 카카오톡·텔레그램 링크 공유 미리보기(OG) 봇만 예외 허용
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: *
+Disallow: /
