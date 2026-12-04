@@ -25,9 +25,16 @@ export default defineConfig({
     rollupOptions: {
       external: ['/lib/pdfjs/build/pdf.mjs', '/lib/pdfjs/build/pdf.worker.mjs'],
       output: {
-        // 모든 외부 라이브러리를 하나의 안정적인 청크로 묶어 순환 청크를 방지한다.
+        // 마크다운 렌더링 계열만 별도 청크로 분리하고, 나머지 외부 라이브러리는 vendor로 묶어 순환 청크를 방지한다.
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (
+              /node_modules\/(react-markdown|remark-|rehype-|unified|mdast-|micromark|hast-|vfile|unist-|property-information|space-separated-tokens|comma-separated-tokens|decode-named-character-reference|character-entities)/.test(
+                id
+              )
+            ) {
+              return 'markdown-vendor';
+            }
             return 'vendor';
           }
         },
