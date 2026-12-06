@@ -74,9 +74,11 @@ console.log('\n--- share.js preview crawler detection ---');
 
 assertEqual(isSocialPreviewBot('facebookexternalhit/1.1'), true, 'Facebook crawler receives OG page');
 assertEqual(isSocialPreviewBot('TelegramBot (like TwitterBot)'), true, 'Telegram crawler receives OG page');
+assertEqual(isSocialPreviewBot('kakaotalk-scrap/1.0'), true, 'KakaoTalk scrap crawler receives OG page');
 assertEqual(isSocialPreviewBot('Mozilla/5.0 (Linux; Android 14; KAKAOTALK 25.7.3)'), false, 'Kakao in-app browser receives loading page');
 assertEqual(isSocialPreviewBot('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'), false, 'mobile browser receives loading page');
 assertEqual(isKakaoTalkBrowser('Mozilla/5.0 (Linux; Android 14; KAKAOTALK 25.7.3)'), true, 'Android Kakao browser is detected');
+assertEqual(isKakaoTalkBrowser('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) KAKAOTALK 11.0.0'), true, 'iOS Kakao browser is detected');
 assertEqual(isKakaoTalkBrowser('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'), false, 'regular iOS browser is not Kakao');
 assertEqual(isAttachmentDisposition('attachment; filename="report.pdf"'), true, 'attachment disposition is detected');
 assertEqual(isAttachmentDisposition('inline; filename="report.pdf"'), false, 'inline disposition is not treated as attachment');
