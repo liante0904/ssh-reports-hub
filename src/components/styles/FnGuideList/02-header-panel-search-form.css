@@ -56,7 +56,7 @@
   box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
 }
 
-.clear-search-btn {
+.fnguide-search-form .clear-search-btn {
   position: absolute;
   right: 12px;
   background: none;
@@ -68,7 +68,7 @@
   padding: 4px;
 }
 
-.clear-search-btn:hover {
+.fnguide-search-form .clear-search-btn:hover {
   opacity: 0.8;
 }
 

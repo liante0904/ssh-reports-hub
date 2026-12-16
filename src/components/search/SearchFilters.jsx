@@ -52,9 +52,9 @@ export default function SearchFilters({
     <section className="filter-panel-card">
       <div className="filter-grid">
         <div className="filter-item text-search-box">
-          <label className="filter-label">🔍 텍스트 검색</label>
+          <label htmlFor="search-text-input" className="filter-label">🔍 텍스트 검색</label>
           <div className="text-search-fields">
-            <select className="search-category-select" value={category} onChange={onCategoryChange}>
+            <select className="search-category-select" aria-label="검색 분류" value={category} onChange={onCategoryChange}>
               <option value="title">제목</option>
               <option value="writer">작성자</option>
               <option value="tag">태그</option>
@@ -62,6 +62,7 @@ export default function SearchFilters({
               <option value="stock">종목명</option>
             </select>
             <input
+              id="search-text-input"
               type="text"
               placeholder="검색어 입력..."
               className="search-text-input"
@@ -69,7 +70,12 @@ export default function SearchFilters({
               onChange={onSearchTermChange}
             />
             {searchTerm && (
-              <button className="clear-search-btn" onClick={() => onSearchTermChange({ target: { value: '' } })}>
+              <button
+                type="button"
+                className="clear-search-btn"
+                aria-label="검색어 지우기"
+                onClick={() => onSearchTermChange({ target: { value: '' } })}
+              >
                 ✕
               </button>
             )}

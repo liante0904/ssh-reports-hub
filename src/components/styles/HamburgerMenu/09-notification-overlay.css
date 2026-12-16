@@ -19,6 +19,8 @@
 
 .keyword-input-wrapper input {
   flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 12px 15px;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
