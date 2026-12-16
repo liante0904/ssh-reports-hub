@@ -1,6 +1,6 @@
 import React from 'react';
 import { getDirectUrl } from '../../utils/reportLinks';
-import { useReport } from '../../context/useReport';
+import { useReportItemMeta } from '../../context/useReportItemMeta';
 import ReportItemSummary from './ReportItemSummary';
 import ReportItemActions from './ReportItemActions';
 import ReportItemAdminSummary from './ReportItemAdminSummary';
@@ -12,7 +12,7 @@ import './ReportSummaryControls.css';
 import './ReportSummaryContent.css';
 
 const ReportItem = ({ report, isFavorite, isSummaryExpanded, onToggleFavorite, onToggleSummary, onOpenShareMenu, showFirmTag, onWriterClick, onTagClick, isAdmin, onTriggerSummary, summaryRequestedIds, summaryCompletedIds }) => {
-  const { telegramUser, llmVisibility } = useReport();
+  const { telegramUser, llmVisibility } = useReportItemMeta();
   const viewModel = getReportItemViewModel(report, { isAdmin, telegramUser, llmVisibility });
   const { id, title, writer, firm, geminiSummary, fnguideSummary, rating, revisionType, reportType, stockTickers, visibleTags, canDownloadArchive, hasSummary, hasFnguideSummary, hasAnySummary, hasUnverifiedValuation, hasDirectSignal, formattedTargetPrice } = viewModel;
   const isSummaryRequested = summaryRequestedIds?.has(id);
@@ -33,10 +33,15 @@ const ReportItem = ({ report, isFavorite, isSummaryExpanded, onToggleFavorite, o
           </div>
         </div>
       </div>
-      {hasAnySummary && <div className={`summary-content ${isSummaryExpanded ? 'expanded' : 'collapsed'}`}><ReportItemSummary geminiSummary={geminiSummary} fnguideSummary={hasFnguideSummary ? fnguideSummary : null} hasSummary={hasSummary} /></div>}
+      {/* 요약이 접혀 있을 때는 DOM 마운트 및 마크다운 파싱을 생략하여 리스트 렌더링 비용을 절감한다. */}
+      {hasAnySummary && isSummaryExpanded && (
+        <div className="summary-content expanded">
+          <ReportItemSummary geminiSummary={geminiSummary} fnguideSummary={hasFnguideSummary ? fnguideSummary : null} hasSummary={hasSummary} />
+        </div>
+      )}
       {toast.visible && <div className="toast-container visible">{toast.message}</div>}
     </div>
   );
 };
 
-export default ReportItem;
+export default React.memo(ReportItem);

@@ -3,9 +3,11 @@ import { render, fireEvent, act } from '@testing-library/react';
 import ReportItem from '../../src/components/report/ReportItem';
 
 // context 모킹
-jest.mock('../../src/context/useReport', () => ({
-  useReport: () => ({
-    setViewerReport: jest.fn()
+jest.mock('../../src/context/useReportItemMeta', () => ({
+  useReportItemMeta: () => ({
+    setViewerReport: jest.fn(),
+    telegramUser: null,
+    llmVisibility: 'admin'
   })
 }));
 
@@ -17,13 +19,12 @@ jest.mock('../../src/utils/reportLinks', () => ({
   prefetchPdf: jest.fn()
 }));
 
-// react-markdown 및 remark-gfm 모킹 (ESM 파싱 방지 및 가볍게 처리)
-jest.mock('react-markdown', () => {
-  return function DummyMarkdown({ children }) {
-    return <div data-testid="markdown">{children}</div>;
+// 지연 로드되는 MarkdownSummary 모킹 (ESM 파싱 및 Suspense act 경고 방지)
+jest.mock('../../src/components/report/MarkdownSummary', () => {
+  return function DummyMarkdownSummary({ content }) {
+    return <div data-testid="markdown">{content}</div>;
   };
 });
-jest.mock('remark-gfm', () => ({}));
 
 describe('ReportItem Component', () => {
   const mockReport = {

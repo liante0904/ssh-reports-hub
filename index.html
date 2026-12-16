@@ -50,8 +50,8 @@
 
     <!-- 텔레그램 위젯 선행 로드 -->
     <script async src="https://telegram.org/js/telegram-widget.js?22"></script>
-    <!-- 카카오 SDK 로드 -->
-    <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.0/kakao.min.js" integrity="sha384-l+xbElFSnPZ2rOaPrU//2FF5B4LB8FiX5q4fXYTlfcG4PGpMkE1vcL7kNXI6Cci0" crossorigin="anonymous"></script>
+    <!-- 카카오 SDK 로드 (초기 렌더링 블로킹 방지를 위해 defer 적용) -->
+    <script defer src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.0/kakao.min.js" integrity="sha384-l+xbElFSnPZ2rOaPrU//2FF5B4LB8FiX5q4fXYTlfcG4PGpMkE1vcL7kNXI6Cci0" crossorigin="anonymous"></script>
 </head>
 <body>
     <div id="root"></div>

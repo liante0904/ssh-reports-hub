@@ -7,13 +7,19 @@ import { normalizeReportItem } from '../utils/reportNormalizer';
 
 function mergeReports(pages) {
   const updated = {};
+  // 무한 스크롤 페이지가 누적되어도 O(1)로 중복 ID를 걸러내기 위해 날짜별 Set을 사용한다.
+  const seenIdsByDate = {};
 
   pages.flatMap((page) => Array.isArray(page?.items) ? page.items : []).forEach((item) => {
     const report = normalizeReportItem(item);
     if (!report) return;
 
-    if (!Array.isArray(updated[report.date])) updated[report.date] = [];
-    if (!updated[report.date].some((existing) => existing.id === report.id)) {
+    if (!Array.isArray(updated[report.date])) {
+      updated[report.date] = [];
+      seenIdsByDate[report.date] = new Set();
+    }
+    if (!seenIdsByDate[report.date].has(report.id)) {
+      seenIdsByDate[report.date].add(report.id);
       updated[report.date].push(report);
     }
   });

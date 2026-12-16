@@ -4,6 +4,7 @@ import { CONFIG } from '../constants/config';
 import { FIRM_NAMES } from '../constants/firms';
 import { getSelectedCompanyOrder } from '../utils/searchSelection';
 import ReportContext from './reportContext';
+import ReportItemContext from './reportItemContext';
 import { createReportContextValue } from './reportContextValue';
 import { useTelegramSession } from '../hooks/useTelegramSession';
 import { useThemePreference } from '../hooks/useThemePreference';
@@ -94,9 +95,17 @@ export function ReportProvider({ children }) {
     logout,
   ]);
 
+  const itemMetaValue = useMemo(() => ({
+    telegramUser,
+    llmVisibility,
+    setViewerReport,
+  }), [telegramUser, llmVisibility, setViewerReport]);
+
   return (
     <ReportContext.Provider value={value}>
-      {children}
+      <ReportItemContext.Provider value={itemMetaValue}>
+        {children}
+      </ReportItemContext.Provider>
     </ReportContext.Provider>
   );
 }

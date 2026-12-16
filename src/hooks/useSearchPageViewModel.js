@@ -38,7 +38,8 @@ export function useSearchPageViewModel() {
   }, []);
   const handleLocalWriterClick = useCallback((writer) => { setCategory('writer'); setSearchTerm(writer); window.scrollTo({ top: 0, behavior: 'smooth' }); }, [setCategory, setSearchTerm]);
   const handleLocalTagClick = useCallback((value, type) => {
-    const nextCategory = ({ sector: 'sector', stock: 'stock', keyword: 'tags' }[type] || 'tags');
+    // SearchFilters <select> 옵션 및 백엔드 쿼리 파라미터(sector, stock, tag)와 일치시킨다.
+    const nextCategory = ({ sector: 'sector', stock: 'stock', keyword: 'tag' }[type] || 'tag');
     setCategory(nextCategory);
     setSearchTerm(value);
     window.scrollTo({ top: 0, behavior: 'smooth' });

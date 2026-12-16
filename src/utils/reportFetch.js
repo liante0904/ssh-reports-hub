@@ -42,7 +42,9 @@ export function buildReportFetchUrl({ pathname, offset, sortBy, searchQuery, bas
   }
 
   if (searchQuery?.query && searchQuery?.category && searchQuery.category !== 'company') {
-    params.append(searchQuery.category, searchQuery.query);
+    // 구 URL/북마크에서 넘어온 복수형 'tags'도 백엔드 단수형 'tag' 파라미터로 정규화한다.
+    const apiCategory = searchQuery.category === 'tags' ? 'tag' : searchQuery.category;
+    params.append(apiCategory, searchQuery.query);
   }
 
   if (searchQuery?.companyOrder) {

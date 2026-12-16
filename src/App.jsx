@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, useLocation, useNavigate } from 'react-router-dom';
 import Header from './components/Header';
 import SearchOverlay from './components/SearchOverlay';
@@ -7,10 +7,12 @@ import BottomNav from './components/BottomNav';
 import { ReportProvider } from './context/ReportContext';
 import { useReport } from './context/useReport';
 import { useAppLayout } from './hooks/useAppLayout';
-import PDFViewerModal from './components/report/PDFViewerModal';
 import NetworkStatusBanner from './components/NetworkStatusBanner';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import './index.css';
+
+// PDF 뷰어는 실제로 모달을 열 때만 로드하여 초기 진입 번들을 줄인다.
+const PDFViewerModal = lazy(() => import('./components/report/PDFViewerModal'));
 
 function RouteLoadingFallback() {
   return <LoadingSkeleton variant="list" rows={7} label="화면 불러오는 중" />;
@@ -118,10 +120,12 @@ function AppContent() {
       
       {/* 인앱 뷰어 모달 */}
       {viewerReport && (
-        <PDFViewerModal 
-          report={viewerReport} 
-          onClose={() => setViewerReport(null)} 
-        />
+        <Suspense fallback={null}>
+          <PDFViewerModal 
+            report={viewerReport} 
+            onClose={() => setViewerReport(null)} 
+          />
+        </Suspense>
       )}
     </>
   );

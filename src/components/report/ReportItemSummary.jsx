@@ -1,6 +1,7 @@
-import React from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import React, { Suspense, lazy } from 'react';
+
+// AI 요약 마크다운 렌더러는 실제 요약 영역이 열릴 때만 지연 로드한다.
+const MarkdownSummary = lazy(() => import('./MarkdownSummary'));
 
 function ReportItemSummary({ geminiSummary, fnguideSummary, hasSummary }) {
   return (
@@ -14,7 +15,9 @@ function ReportItemSummary({ geminiSummary, fnguideSummary, hasSummary }) {
             AI 핵심 요약
           </div>
           <div className="summary-text">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{geminiSummary}</ReactMarkdown>
+            <Suspense fallback={<div className="summary-loading">요약 불러오는 중...</div>}>
+              <MarkdownSummary content={geminiSummary} />
+            </Suspense>
           </div>
         </div>
       )}

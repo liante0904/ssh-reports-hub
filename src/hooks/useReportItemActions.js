@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { getArchiveDownloadUrl, getShareLinkCreateUrl, prefetchPdf } from '../utils/reportLinks';
-import { useReport } from '../context/useReport';
+import { useReportItemMeta } from '../context/useReportItemMeta';
 
 export function useReportItemActions(report) {
   const { id, title, firm, pdf_file_url } = report;
-  const { setViewerReport } = useReport();
+  const { setViewerReport } = useReportItemMeta();
   const [isArchiveDownloading, setIsArchiveDownloading] = useState(false);
   const [isSecureSharing, setIsSecureSharing] = useState(false);
   const [toast, setToast] = useState({ visible: false, message: '' });

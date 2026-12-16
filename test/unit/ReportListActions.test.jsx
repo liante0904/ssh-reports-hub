@@ -29,4 +29,25 @@ describe('useReportListActions tag navigation', () => {
     act(() => history.current.back());
     expect(locations.at(-1)).toBe('/recent');
   });
+
+  test('maps keyword/stock/sector report tags to backend query categories and clears filter', () => {
+    const handleSearch = jest.fn();
+    const setShare = jest.fn();
+    const locations = [];
+    const onLocation = (value) => { locations.push(value); };
+    const wrapper = ({ children }) => <MemoryRouter initialEntries={['/recent']}><LocationProbe onChange={onLocation} onReady={() => {}} />{children}</MemoryRouter>;
+    const { result } = renderHook(() => useReportListActions({ setShare, handleSearch }), { wrapper });
+
+    act(() => result.current.handleTagClick('HBM', 'keyword'));
+    expect(handleSearch).toHaveBeenLastCalledWith(expect.objectContaining({ query: 'HBM', category: 'tag' }));
+    expect(locations.at(-1)).toBe('/recent?q=HBM&category=tag');
+
+    act(() => result.current.handleTagClick('삼성전자', 'stock'));
+    expect(handleSearch).toHaveBeenLastCalledWith(expect.objectContaining({ query: '삼성전자', category: 'stock' }));
+    expect(locations.at(-1)).toBe('/recent?q=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90&category=stock');
+
+    act(() => result.current.clearTagFilter());
+    expect(handleSearch).toHaveBeenLastCalledWith(expect.objectContaining({ query: '', category: '' }));
+    expect(locations.at(-1)).toBe('/recent');
+  });
 });
