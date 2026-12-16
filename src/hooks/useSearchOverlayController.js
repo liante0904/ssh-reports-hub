@@ -3,12 +3,14 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useReport } from '../context/useReport';
 import { resolveSearchOverlayState } from '../utils/searchOverlay';
 import { buildSearchParams, createTextSearch, createCompanySearch, createClearedSearch, getSelectedCompanyOrder } from '../utils/searchSelection';
+import { clearRecentSearches, getRecentSearches, removeRecentSearch, saveRecentSearch } from '../utils/recentSearches';
 import { useFocusTrap } from './useFocusTrap';
 
 export function useSearchOverlayController() {
   const { isSearchOpen, toggleSearch, handleSearch: onSearch, pendingSearch, setPendingSearch, boards, activeSearch } = useReport();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('title');
+  const [recentSearches, setRecentSearches] = useState(() => getRecentSearches());
   const [toast, setToast] = useState({ visible: false, message: '' });
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -19,6 +21,7 @@ export function useSearchOverlayController() {
 
   useEffect(() => {
     if (!isSearchOpen) return;
+    setRecentSearches(getRecentSearches());
     const state = resolveSearchOverlayState({ pendingSearch, searchParams });
     setQuery(state.query);
     setCategory(state.category);
@@ -36,9 +39,33 @@ export function useSearchOverlayController() {
   }, [category, isSearchOpen]);
 
   const showToast = useCallback((message) => { setToast({ visible: true, message }); window.setTimeout(() => setToast({ visible: false, message: '' }), 2000); }, []);
-  const handleSearchClick = useCallback(() => { const value = query.trim(); if (!value && category !== 'company') return showToast('검색어를 입력해주세요.'); const next = buildSearchParams({ query: value, category }); setSearchParams(next); onSearch(category === 'company' ? createCompanySearch(value) : createTextSearch(value, category)); navigate({ pathname: '/recent', search: `?${next}` }); }, [category, navigate, onSearch, query, setSearchParams, showToast]);
+  const executeTextSearch = useCallback((rawValue, targetCategory) => {
+    const value = rawValue.trim();
+    if (!value && targetCategory !== 'company') return showToast('검색어를 입력해주세요.');
+    const normalizedCategory = targetCategory === 'tags' ? 'tag' : targetCategory;
+    if (normalizedCategory !== 'company') {
+      setRecentSearches(saveRecentSearch(value, normalizedCategory));
+    }
+    const next = buildSearchParams({ query: value, category: normalizedCategory });
+    setSearchParams(next);
+    onSearch(normalizedCategory === 'company' ? createCompanySearch(value) : createTextSearch(value, normalizedCategory));
+    navigate({ pathname: '/recent', search: `?${next}` });
+    toggleSearch();
+  }, [navigate, onSearch, setSearchParams, showToast, toggleSearch]);
+  const handleSearchClick = useCallback(() => executeTextSearch(query, category), [category, executeTextSearch, query]);
+  const handleRecentSearchClick = useCallback((item) => {
+    setQuery(item.query);
+    setCategory(item.category);
+    executeTextSearch(item.query, item.category);
+  }, [executeTextSearch]);
+  const handleRemoveRecentSearch = useCallback((item) => {
+    setRecentSearches(removeRecentSearch(item.query, item.category));
+  }, []);
+  const handleClearRecentSearches = useCallback(() => {
+    setRecentSearches(clearRecentSearches());
+  }, []);
   const handleCategory = useCallback((event) => { const next = event.target.value; setCategory(next); setQuery(''); setSearchParams({}, { replace: true }); if (next === 'company') onSearch(createClearedSearch()); }, [onSearch, setSearchParams]);
   const handleCompany = useCallback((event) => { const value = event.target.value; setQuery(value); if (!value) { setSearchParams({}, { replace: true }); onSearch(createClearedSearch()); return; } const next = createCompanySearch(value); const params = buildSearchParams(next); setSearchParams(params, { replace: true }); onSearch(next); navigate({ pathname: '/recent', search: `?${params}` }); }, [navigate, onSearch, setSearchParams]);
   const handleBoard = useCallback((event) => { if (!selectedCompanyOrder) return; const next = { query: selectedCompanyOrder, category: 'company', companyOrder: selectedCompanyOrder, board: event.target.value ? Number(event.target.value) : null }; const params = buildSearchParams(next); setSearchParams(params, { replace: true }); onSearch(next); navigate({ pathname: '/recent', search: `?${params}` }); }, [navigate, onSearch, selectedCompanyOrder, setSearchParams]);
-  return { isSearchOpen, toggleSearch, query, category, toast, boards, selectedCompanyOrder, selectedBoard, overlayRef, inputRef, setQuery, handleCategory, handleSearchClick, handleCompany, handleBoard };
+  return { isSearchOpen, toggleSearch, query, category, recentSearches, toast, boards, selectedCompanyOrder, selectedBoard, overlayRef, inputRef, setQuery, handleCategory, handleSearchClick, handleRecentSearchClick, handleRemoveRecentSearch, handleClearRecentSearches, handleCompany, handleBoard };
 }

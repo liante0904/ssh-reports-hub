@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { buildShareMenuData } from '../utils/shareMenuData';
 import { buildSearchParams, createClearedSearch, createTextSearch } from '../utils/searchSelection';
+import { saveRecentSearch } from '../utils/recentSearches';
 
 export function useReportListActions({ setShare, handleSearch }) {
   const navigate = useNavigate();
@@ -14,6 +15,7 @@ export function useReportListActions({ setShare, handleSearch }) {
     const category = typeof typeOrIsSector === 'string'
       ? ({ sector: 'sector', stock: 'stock', keyword: 'tag' }[typeOrIsSector] || 'tag')
       : (typeOrIsSector ? 'sector' : 'title');
+    saveRecentSearch(keyword, category);
     const nextSearch = createTextSearch(keyword, category);
     handleSearch(nextSearch);
     const params = buildSearchParams(nextSearch);

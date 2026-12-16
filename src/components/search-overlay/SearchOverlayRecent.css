@@ -1,0 +1,101 @@
+/* SearchOverlay 내부 행 정렬 및 최근 검색어 칩 */
+.search-container {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.search-input-row .search-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.recent-searches-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.recent-searches-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted, #64748b);
+}
+
+.recent-searches-clear {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.recent-searches-clear:hover {
+  text-decoration: underline;
+}
+
+.recent-searches-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.recent-search-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+.recent-search-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 4px 8px 4px 10px;
+  color: var(--text-color);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.recent-search-cat {
+  font-size: 0.72rem;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.recent-search-chip-remove {
+  background: none;
+  border: none;
+  padding: 4px 8px 4px 2px;
+  color: var(--text-muted, #64748b);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.recent-search-chip-remove:hover {
+  color: var(--text-color);
+}
+
+@media (max-width: 600px) {
+  .search-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

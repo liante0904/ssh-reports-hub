@@ -1,6 +1,9 @@
 import React from 'react';
 
 function ReportListFilters({ tagFilter, onClearTagFilter, isOutlook, isLoading, outlookYear, onSetOutlookYear }) {
+  const currentYear = new Date().getFullYear();
+  const outlookYears = [currentYear, currentYear - 1, currentYear - 2, currentYear - 3];
+
   return (
     <>
       {tagFilter && (
@@ -12,7 +15,7 @@ function ReportListFilters({ tagFilter, onClearTagFilter, isOutlook, isLoading, 
       {isOutlook && !isLoading && (
         <div className="outlook-year-filter">
           <button className={`year-chip ${outlookYear === null ? 'active' : ''}`} onClick={() => onSetOutlookYear(null)}>전체</button>
-          {[2026, 2025, 2024, 2023].map((year) => (
+          {outlookYears.map((year) => (
             <button key={year} className={`year-chip ${outlookYear === year ? 'active' : ''}`} onClick={() => onSetOutlookYear(outlookYear === year ? null : year)}>{year}년</button>
           ))}
         </div>

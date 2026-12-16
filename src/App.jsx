@@ -74,8 +74,9 @@ function AppContent() {
     const nextSearch = { query: writer, category: 'writer', board: null, companyOrder: null };
     setSearchQuery(nextSearch);
     setPendingSearch(nextSearch);
+    // 상단 활성 필터 바가 검색 상태를 표시하므로 오버레이로 화면을 가리지 않고 바로 이동한다.
+    setIsSearchOpen(false);
     navigate({ pathname: '/recent', search: `?q=${encodeURIComponent(writer)}&category=writer` });
-    setIsSearchOpen(true);
   };
 
   const handleHomeClick = () => {

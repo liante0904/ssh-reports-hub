@@ -1,0 +1,26 @@
+/* 읽은 리포트 톤 다운 및 읽음 뱃지 */
+.report-container-item.is-read .report-title {
+  opacity: 0.68;
+}
+
+.read-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 999px;
+  color: var(--text-muted, #64748b);
+  background: color-mix(in srgb, var(--text-muted, #64748b) 14%, transparent);
+  vertical-align: middle;
+}
+
+/* 검색어 키워드 하이라이트 */
+.search-highlight {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, #facc15 45%, transparent);
+  color: inherit;
+}

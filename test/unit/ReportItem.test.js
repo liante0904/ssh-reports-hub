@@ -173,4 +173,28 @@ describe('ReportItem Component', () => {
     expect(toastContainer).not.toBeNull();
     expect(toastContainer.textContent).toContain('기존 요약이 존재하여 AI 재처리 요약을 요청합니다...');
   });
+
+  it('highlights matched keyword in title and marks report as read on title click', () => {
+    localStorage.clear();
+    const { container } = render(
+      <ReportItem
+        report={{ ...mockReport, id: 999, title: '삼성전자 HBM 수혜 리포트' }}
+        highlightQuery="HBM"
+        onToggleSummary={jest.fn()}
+      />
+    );
+
+    const mark = container.querySelector('mark.search-highlight');
+    expect(mark).not.toBeNull();
+    expect(mark.textContent).toBe('HBM');
+    expect(container.querySelector('.read-badge')).toBeNull();
+
+    const titleLink = container.querySelector('a.report-title');
+    act(() => {
+      fireEvent.click(titleLink);
+    });
+
+    expect(container.querySelector('.read-badge')).not.toBeNull();
+    expect(container.querySelector('.report-container-item.is-read')).not.toBeNull();
+  });
 });
